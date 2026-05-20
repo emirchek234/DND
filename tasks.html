@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заметки пекаря | Sweet Bakery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tasks-styles.css">
+</head>
+<body>
+    <main class="tasks-page">
+        <div class="page-header">
+            <h1>Управление задачами кондитерской</h1>
+            <p class="page-description">
+                Планируйте заказы, распределяйте этапы приготовления и следите за выполнением.
+                Перетаскивайте карточки между колонками для изменения статуса задачи.
+            </p>
+        </div>
+
+        <div id="notification-container" class="notification-zone"></div>
+
+        <div class="controls-panel">
+            <div class="task-form-block">
+                <h3>Новая задача</h3>
+                <form id="task-form">
+                    <input type="text" id="task-input" placeholder="Описание задачи" required>
+                    <select id="task-category">
+                        <option value="Торты">Торты</option>
+                        <option value="Пирожные">Пирожные</option>
+                        <option value="Выпечка">Выпечка</option>
+                        <option value="Закупки">Закупки</option>
+                        <option value="Ремонт">Ремонт оборудования</option>
+                        <option value="Личное">Личное</option>
+                    </select>
+                    <button type="submit">Добавить задачу</button>
+                </form>
+            </div>
+
+            <div class="filter-panel">
+                <h3>Фильтр по категории</h3>
+                <select id="filter-select">
+                    <option value="all">Все категории</option>
+                    <option value="Торты">Торты</option>
+                    <option value="Пирожные">Пирожные</option>
+                    <option value="Выпечка">Выпечка</option>
+                    <option value="Закупки">Закупки</option>
+                    <option value="Ремонт">Ремонт оборудования</option>
+                    <option value="Личное">Личное</option>
+                </select>
+                <div class="total-counter-block">
+                    <span>Всего задач: </span>
+                    <strong id="total-counter">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="board-container">
+            <div class="kanban-column" data-status="new" id="column-new">
+                <div class="column-header">
+                    <span>Новые заказы</span>
+                    <span class="column-count" id="count-new">0</span>
+                </div>
+                <div class="column-body" id="body-new"></div>
+            </div>
+
+            <div class="kanban-column" data-status="progress" id="column-progress">
+                <div class="column-header">
+                    <span>В работе</span>
+                    <span class="column-count" id="count-progress">0</span>
+                </div>
+                <div class="column-body" id="body-progress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="review" id="column-review">
+                <div class="column-header">
+                    <span>Проверка качества</span>
+                    <span class="column-count" id="count-review">0</span>
+                </div>
+                <div class="column-body" id="body-review"></div>
+            </div>
+
+            <div class="kanban-column" data-status="done" id="column-done">
+                <div class="column-header">
+                    <span>Выполнено</span>
+                    <span class="column-count" id="count-done">0</span>
+                </div>
+                <div class="column-body" id="body-done"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="tasks.js"></script>
+</body>
+</html>
